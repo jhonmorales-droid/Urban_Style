@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html> 
+    <head>
+<title>UrbanStyle | Tienda de ropa</title>
+<style>
+    body{
+        background-color: rgb(211, 211, 210);
+        text-align: center;
+        font-family: fantasy;
+        margin:0;
+    }
+.hero-botones {
+    position: absolute;
+    top: 50px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.btn-rastrear {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 8px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.btn-rastrear:hover {
+    background-color: white;
+    color: black;
+}
+.btn-icono {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px;
+}
+.btn-icono:hover {
+    color: #cccccc;
+}
+    .categorias{
+        display: flex;
+        justify-content: center;
+        gap: 70px;
+        padding: 40px 20px;
+    }
+    .categoria-card{
+        position: relative;
+        width: 300px;
+        height: 420px;
+        overflow: hidden;
+    }
+    .categoria-card img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .categoria-info{
+        position: absolute;
+        bottom: 20px;
+        left: 15px;
+        text-align: left;
+    }
+    .categoria-info h2{
+        color: white;
+        font-family: 'Bebas Neue',sans-serif;
+        font-size: 28px;
+        margin: 0 0 8px 0;
+        letter-spacing: 2px;
+    }
+    .categoria-info button{
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: 1px solid white;
+        padding: 5px 12px;
+        font-family: 'Oswald',sans-serif;
+        font-size: 11px;
+        letter-spacing: 1px;
+        cursor: pointer;
+    }
+    .titulo-catalogo {
+    font-family: fantasy;
+    font-size: 30px;
+    text-align: center;
+    -webkit-text-stroke: 1.5px rgb(168, 163, 163);
+    color: black;
+    letter-spacing: 3px;
+}
+     .separador{
+        background-color: black;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+    .separador p{
+        color: white;
+        font-family: fantasy;
+        font-size: 18px;
+        margin: 0;
+    }
+    .separador2{
+        background-color: white;
+        height: 05px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+    .footer{
+        background-color: black;
+        color: white;
+        padding: 50px 60px 20px 70px;
+        text-align: left;
+    }
+    .footer-columnas{
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+    .footer-col h4{
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        color:white
+    }
+    .footer-col p{
+        font-family: 'Oswald', sans-serif;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin: 6px 0;
+    }
+    .footer-col p:hover{
+        color: white;
+    }
+    .footer-linea{
+        border: none;
+        border-top: 1px solid #444444;
+        margin: 20px 0;
+    }
+    .footer-bottom{
+        text-align: center;
+        font-family: 'Oswald', sans-serif;
+        font-size: 12px;
+        color: #888888;
+        letter-spacing: 1px;
+    }
+    .hero{
+        background-image: url(Urban_index.png);
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+    }
+    .hero-text{
+        position: absolute;
+        top: 80px;
+        left: 40px;
+        color: rgb(214, 213, 213);
+        font-family: fantasy, cursive;
+        -webkit-text-stroke: 1.0px rgb(42, 44, 44);
+        font-size:23px;
+        text-align: left;
+    }
+    h1{
+        margin-bottom:0;
+        font-size: 70px;
+    }
+    h3{
+        margin-top:0;
+        font-size: 30px;
+    }
+</style>
+    </head>
+    <body>
+        <div class="separador">
+            <p>Más que ropa, identidad</p>
+        </div>
+        <div class="hero">
+            <p class="hero-text">UrbanStyle<br>Descubre una colección donde la calle se encuentra<br>con el estilo. Cada prenda está pensada para que<br>armes outfits con actitud, combinando<br>comodidad real, vibra urbana y un toque moderno<br>que marca diferencia.<br><br><br>DISPONIBLE AQUI</p>
+            <div class="hero-botones">
+        <button class="btn-rastrear">RASTREAR ENVÍO</button>
+        <button class="btn-icono" title="Iniciar sesión">&#128100;</button>
+        <button class="btn-icono" title="Menú">&#9776;</button>
+    </div>
+</div>
+        </div>
+        <div class="separador2"></div><br><br>
+<h2 class="titulo-catalogo">¡CONOCE NUESTRO CATALOGO DE ROPA!</h2>
+        <div class="categorias">
+            <div class="categoria-card">
+                <img src="Catalogo_camiseta.png" alt="Camisas">
+                <div class="categoria-info">
+                    <h2>CAMISAS</h2>
+                    <a href="camisetas.html" target="_blank">
+                        <button>VER COMPLETO</button></a>
+                    
+                </div>
+            </div>
+        <div class="categoria-card">
+            <img src="Catalogo_chaqueta.png" alt="Chaquetas">
+            <div class="categoria-info">
+                <h2>CHAQUETAS</h2>
+                <a href="chaquetas.html" target="_blank">
+                    <button>VER COMPLETO</button></a>
+            </div>
+        </div>
+        <div class="categoria-card">
+            <img src="Catalogo_pantalones.png" alt="Jeans">
+            <div class="categoria-info">
+                <h2>JEANS</h2>
+                <a href="jean.html" target="_blank">
+                    <button>VER COMPLETO</button></a>
+            </div>
+        </div>
+        <div class="categoria-card">
+            <img src="Catalogo_zapatos.png">
+            <div class="categoria-info">
+                <h2>ZAPATOS</h2>
+                <a href="zapatos.html" target="_blank">
+                <button>VER COMPLETO</button></a>
+            </div>
+        </div>
+        </div><br><br><br>
+        <div class="separador2"></div>
+        <div class="footer">
+            <div class="footer-columnas">
+                <div class="footer-col">
+                    <h4>Sobre la marca</h4>
+                    <p>Sobre nosotros</p>
+                    <p>Cultura</p>
+                    <p>Trabaja aquí</p>
+                    <p>UrbanStyle</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Ayuda</h4>
+                    <p>Cambios, devoluciones y garantías</p>
+                    <p>Términos y condiciones</p>
+                    <p>Política de envios</p>
+                    <p>Escribenos tus PQRS</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p>UrbanStyle</p>
+                    <p>NIT: 890123456-1</p>
+                    <p>WhatSapp:3175712337</p>
+                    <P>sac@urbanstyle.com</P>
+                </div>
+            </div>
+            <hr class="footer-linea">
+            <div class="footer-bottom">
+                <p>© 2026 UrbanStyle. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </body>
+</html>

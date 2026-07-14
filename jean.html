@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<title>UrbanStyle | Jeans</title>
+<link href="https://fonts.googleapis.com/css2?family=Protest+Riot&family=Yesteryear&display=swap" rel="stylesheet">
+<style>
+    body{
+        background-color: rgb(41, 41, 41);
+        text-align: center;
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    .separador{
+        background-color: black;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .separador6{
+       background-color: rgb(255, 255, 255);
+        height: 0.6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative; 
+    }
+    .separador p{
+        color: white;
+        font-family: fantasy;
+        font-size: 16px;
+        margin: 0;
+    }
+    .header-botones {
+    position: absolute;
+    right: 35px;
+    top: 330%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+}
+
+.header-buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 25px;
+    padding: 8px 16px;
+    cursor: text;
+    backdrop-filter: blur(4px);
+}
+
+.header-buscador svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.header-buscador input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+    width: 160px;
+    cursor: text;
+}
+.header-buscador input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+.header-carrito {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+}
+.header-carrito:hover,
+.header-buscador:hover {
+    background: rgba(255,255,255,0.25);
+}
+.header-carrito svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
+}
+    .zona-header {
+    position: relative;
+    background-image: url('fondo_vista2.png');
+    background-size: cover;
+    background-position: center;
+    padding: 5px 0 10px;
+    text-align: center;
+}
+.zona-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+.zona-header h1,
+.zona-header hr,
+.zona-header h3 {
+    position: relative;
+    z-index: 1;
+}
+    h1{
+        margin: 20px 0 4px;
+        font-size: 3rem;
+    }
+    h1 span.urban{
+        font-family: 'Fantasy', cursive;
+        color: white;
+        -webkit-text-stroke: 2px #222;
+        text-shadow: 3px 3px 6px rgb(0, 0, 0,0,8);
+        letter-spacing: -2px;
+    }
+    h1 span.style{
+        font-family: 'Permanent Marker', cursive;
+        color: #f5A800;
+        -webkit-text-stroke: 1px #8a5e00;
+        text-shadow: 3px 3px 0px #8a5e00;
+        font-style: italic;
+    }
+    h1 { margin: 10px 0 25px; font-size: 3rem; }
+
+    hr.footer-linea {
+            border: none;
+            border-top: 1px solid #aaa;
+            margin: 0 0 10px;
+    }
+
+     h3 p {
+            font-size: 0.99rem;
+            font-family: fantasy;
+            font-weight: normal;
+            color: #e9e4e4e5;
+            margin-bottom: 20px;
+            padding: 0 20px;
+    }
+     .catalogo {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            padding: 20px 40px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+    }
+
+    .producto {
+            background: white;
+            border: 1px solid #ddd;
+            text-align: left;
+            position: relative;
+            font-family: Arial, sans-serif;
+    }
+
+    .badge-nuevo {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: white;
+            border: 1px solid #ccc;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+    }
+
+    .producto img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+    }
+
+    .producto-info {
+            padding: 8px 10px 10px;
+    }
+
+    .producto-nombre {
+            font-size: 12px;
+            color: #222;
+            margin-bottom: 4px;
+            line-height: 1.3;
+    }
+
+    .producto-precio {
+            font-size: 14px;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 8px;
+    }
+
+    .colores {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 7px;
+    }
+    .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 2px;
+            border: 1px solid #999;
+            cursor: pointer;
+    }
+
+    .tallas {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+    }
+    .talla {
+            border: 1px solid #999;
+            font-size: 11px;
+            padding: 2px 6px;
+            cursor: pointer;
+            background: white;
+            color: #333;
+            transition: all 0.15s;
+    }
+    .talla:hover { background: #222; color: white; border-color: #222; }
+
+    .btn-agregar {
+            width: 100%;
+            background: #111;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+    }
+    .footer{
+        background-color: black;
+        color: white;
+        padding: 50px 60px 20px 70px;
+        text-align: left;
+    }
+    .footer-columnas{
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+    .footer-col h4{
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        color:white
+    }
+    .footer-col p{
+        font-family: 'Oswald', sans-serif;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin: 6px 0;
+    }
+    .footer-col p:hover{
+        color: white;
+    }
+    .footer-linea{
+        border: none;
+        border-top: 1px solid #444444;
+        margin: 20px 0;
+    }
+    .footer-bottom{
+        text-align: center;
+        font-family: 'Oswald', sans-serif;
+        font-size: 12px;
+        color: #888888;
+        letter-spacing: 1px;
+    }
+    .seccion-lateral {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.seccion-btn {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    background: black;
+    color: white;
+    border: none;
+    padding: 20px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid #333;
+}
+
+.seccion-btn:hover {
+    background: #F5A800;
+    color: black;
+}
+
+.seccion-btn.activo {
+    background: #F5A800;
+    color: black;
+}
+.beneficios {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 35px 40px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.beneficio-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 220px;
+}
+
+.beneficio-item svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: #333;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+}
+
+.beneficio-texto h4 {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #111;
+    font-family: Arial, sans-serif;
+}
+
+.beneficio-texto p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+    font-family: Arial, sans-serif;
+}
+.titulo-seccion {
+    text-align: left;
+    padding: 40px 0 10px 60px;
+    border-top: 3px solid #F5A800;
+    margin-top: 20px;
+}
+
+.titulo-seccion span.urban {
+    font-family: 'Fantasy', cursive;
+    color: white;
+    -webkit-text-stroke: 2px #222;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    font-size: 2.5rem;
+    letter-spacing: -2px;
+}
+.titulo-seccion span.style-mujeres {
+    font-family: 'Permanent Marker', cursive;
+    color: #F5A800;
+    font-size: 3.2rem;
+    font-style: italic;
+    -webkit-text-stroke: 1px #8a5e00;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+    letter-spacing: -1px;
+    font-style: italic;
+}
+.seccion-mujeres {
+    background-color: #1a1a1a;
+    padding-bottom: 40px;
+}
+        .btn-agregar:hover { background: #444; }
+        </style>
+    </head>
+    <body>
+        <div class="seccion-lateral">
+    <button class="seccion-btn activo">Hombres</button>
+    <button class="seccion-btn">Mujeres</button>
+</div>
+        <div class="separador">
+            <p>¡Hecho para destacar!</p>
+        </div>
+         <div class="separador6"></div>
+<div class="zona-header">
+    <div class="zona-header">
+
+    <div class="header-botones">
+        <div class="header-buscador">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" placeholder="¿Qué estás buscando?">
+        </div>
+
+        <button class="header-carrito" title="Carrito de compras">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM5.17 5H2V3H0v2h2l3.6 7.59L4.25 15c-.16.28-.25.61-.25.95C4 17.1 4.9 18 6 18h14v-2H6.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.46 5H5.17z"/>
+            </svg>
+        </button>
+    </div>
+</div>
+        <h1>
+            <span class="urban">Urban</span><span class="style">Style</span>
+        </h1>
+    </div>
+        <hr class="footer-linea">
+        <div class="footer-bottom"></div>
+        <h3><p>Eleva tu estilo con nuestros jeans urbanos. Diseñados para destacar en cada paso, combinan comodidad, actitud y un look auténtico.</p></h3>
+        <div class="catalogo">
+            <div class="producto">
+                <img src="jeans_catalogo3.png" alt="Jean Urban Destroyed">
+                <span class="badge-nuevo">NUEVO</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Jean Urban Destroyed</p>
+                    <p class="producto-precio">$99.900</p>
+                    <div class="color-dot" style="background: #111;"></div>
+                <div class="tallas">
+                    <span class="talla">XS</span>
+                    <span class="talla">S</span>
+                    <span class="talla">M</span>
+                    <span class="talla">L</span>
+                    <span class="talla">XL</span>
+                </div>
+            </div>
+            <button class="btn-agregar">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+        <img src="catalogo_jeans1.png" alt="Jean Wide Fit Classic">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Wide Fit Classic</p>
+            <p class="producto-precio">$ 110.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:grey;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+                <span class="talla">XL</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_catalogo2.png" alt="Jean Burgundy Street Fit">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Burgundy Street Fit</p>
+            <p class="producto-precio">$ 99.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:#5a1a1a;"></div>
+                <div class="color-dot" style="background:#ccc;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_catalogo4.png" alt="Jean Light Relaxed Fit">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Light Relaxed Fit</p>
+            <p class="producto-precio">$ 130.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:rgb(72, 72, 230);"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+        <div class="producto">
+        <img src="jeans_catalogo5.png" alt="Jean Patchwork Street">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Patchwork Street</p>
+            <p class="producto-precio">$ 105.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:gray;"></div>
+                <div class="color-dot" style="background:black;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+            <div class="producto">
+        <img src="jeans_catalogo6.png" alt="Jean Vintage Brow">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Vintage Brown</p>
+            <p class="producto-precio">$ 99.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:wheat;"></div>
+                <div class="color-dot" style="background:black;"></div>
+                <div class="color-dot" style="background:white;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_catalogo7.png" alt="Jean Urban Patch">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Urban Patch</p>
+            <p class="producto-precio">$ 110.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:white;"></div>
+                <div class="color-dot" style="background:black;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+        <div class="producto">
+        <img src="jeans_catalogo8.png" alt="Jean Essential Fit">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Jean Essential Fit</p>
+            <p class="producto-precio">$ 120.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:black;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    </div><br><br>
+    <div class="seccion-mujeres">
+    <div class="titulo-seccion">
+    <span class="urban">Urban</span><span class="style-mujeres"> Mujeres</span>
+</div>
+<div class="catalogo">
+            <div class="producto">
+                <img src="jeans_mujeres1.png" alt="Midnight Wide Femme">
+                <span class="badge-nuevo">NUEVO</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Midnight Wide Femme</p>
+                    <p class="producto-precio">$99.900</p>
+                    <div class="color-dot" style="background: #111;"></div>
+                <div class="tallas">
+                    <span class="talla">XS</span>
+                    <span class="talla">S</span>
+                    <span class="talla">M</span>
+                    <span class="talla">L</span>
+                    <span class="talla">XL</span>
+                </div>
+            </div>
+            <button class="btn-agregar">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+        <img src="jeans_mujeres2.png" alt="Urban Flame">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Urban Flame</p>
+            <p class="producto-precio">$ 90.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:orangered;"></div>
+                <div class="color-dot" style="background:yellow;"></div>
+                <div class="color-dot" style="background:black;"></div>
+                <div class="color-dot" style="background:rgb(9, 102, 38);"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+                <span class="talla">XL</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_mujeres3.png" alt="Soft Taupe Cargo Fit">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Soft Taupe Cargo Fit</p>
+            <p class="producto-precio">$ 105.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:#5a1a1a;"></div>
+                <div class="color-dot" style="background:#ccc;"></div>
+                <div class="color-dot" style="background:#b83086;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_mujeres4.png" alt="Rebel Grey Destroyed">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Rebel Destroyed</p>
+            <p class="producto-precio">$ 99.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:gray;"></div>
+                <div class="color-dot" style="background:rgb(160, 29, 29);"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+        <div class="producto">
+        <img src="jeans_mujeres5.png" alt="Sky Blue Ripped Fit">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Sky Blue Ripped Fit</p>
+            <p class="producto-precio">$ 99.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:rgb(196, 219, 226);"></div>
+                <div class="color-dot" style="background:black;"></div>
+                <div class="color-dot" style="background:white;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+            <div class="producto">
+        <img src="jeans_mujeres6.png" alt="Deep Denim Cargo">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Deep Denim</p>
+            <p class="producto-precio">$ 115.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:rgb(38, 41, 216);"></div>
+                <div class="color-dot" style="background:black;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+    <div class="producto">
+        <img src="jeans_mujeres7.png" alt="Pure White Distressed">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Pure White Distressed</p>
+            <p class="producto-precio">$ 100.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:white;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+        <div class="producto">
+        <img src="jeans_mujeres8.png" alt="Graffiti Street Denim">
+        <span class="badge-nuevo">NUEVO</span>
+        <div class="producto-info">
+            <p class="producto-nombre">Graffiti Street Denim</p>
+            <p class="producto-precio">$ 120.000</p>
+            <div class="colores">
+                <div class="color-dot" style="background:gray;"></div>
+            </div>
+            <div class="tallas">
+                <span class="talla">XS</span>
+                <span class="talla">S</span>
+                <span class="talla">M</span>
+                <span class="talla">L</span>
+            </div>
+        </div>
+        <button class="btn-agregar">Agregar al carrito</button>
+    </div>
+</div>
+    </div><br><br>
+    <div class="beneficios">
+    <div class="beneficio-item">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <path d="M16 8h4l3 5v3h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        <div class="beneficio-texto">
+            <h4>Envío gratuito</h4>
+            <p>Envío gratis a partir de $110.000 a todo el país</p>
+        </div>
+    </div>
+
+    <div class="beneficio-item">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <div class="beneficio-texto">
+            <h4>Atención al cliente</h4>
+            <p>Nuestro equipo estará disponible para ayudarte cuando lo necesites</p>
+        </div>
+    </div>
+
+    <div class="beneficio-item">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 2h12v4H6zM4 6h16v2H4zM3 8h18v13a1 1 0 01-1 1H4a1 1 0 01-1-1V8z"/>
+            <path d="M9 12h6"/>
+        </svg>
+        <div class="beneficio-texto">
+            <h4>Fácil devolución</h4>
+            <p>Puedes realizar el proceso de devolución o cambio de tu producto fácil</p>
+        </div>
+    </div>
+    <div class="beneficio-item">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <div class="beneficio-texto">
+            <h4>Seguimiento de pedido</h4>
+            <p>Cuando realizas tu compra enviamos el número de guía para que puedas rastrearlo</p>
+        </div>
+    </div>
+</div><br><br>
+    <div class="footer">
+        <div class="footer-columnas">
+            <div class="footer-col">
+                <h4>Sobre la marca</h4>
+                <p>Sobre nosotros</p>
+                <p>Cultura</p>
+                <p>Trabaja aquí</p>
+                <p>UrbanStyle</p>
+            </div>
+            <div class="footer-col">
+                <h4>Ayuda</h4>
+                <p>Cambios, devoluciones y garantías</p>
+                <p>Términos y condiciones</p>
+                <p>Política de envios</p>
+                <p>Escribenos tus PQRS</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>UrbanStyle</p>
+                <p>NIT: 890123456-1</p>
+                <p>WhatSapp:3175712337</p>
+                <P>sac@urbanstyle.com</P>
+            </div>
+        </div>
+        <hr class="footer-linea">
+        <div class="footer-bottom">
+            <p>© 2026 UrbanStyle. Todos los derechos reservados.</p>
+        </div>
+    </div>
+    </body>
+</html>
